@@ -93,5 +93,6 @@ if not tree_sitter_hightlight_off then
     'toml',
     'nix',
     'diff',
+    'typst',
   }
 end

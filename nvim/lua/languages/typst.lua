@@ -10,6 +10,15 @@ vim.lsp.config.tinymist = {
 }
 vim.lsp.enable({ 'tinymist' })
 
+-- nvim-treesitter (main branch) does not start highlighting automatically,
+-- and Neovim has no built-in ftplugin/typst.lua.
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = 'typst',
+  callback = function()
+    pcall(vim.treesitter.start)
+  end,
+})
+
 -- for typstyle
 require('formatter').setup {
   filetype = {
